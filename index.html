@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101426"><meta name="description" content="KING CLICKER: WORLD JOURNEY"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>KING CLICKER: WORLD JOURNEY</title>
+<style>
+:root{--bg:#101426;--panel:#1c2440;--gold:#ffd45a;--mint:#54e0b5;--text:#f7f7ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#29345c,#101426 60%);font-family:Tahoma,Arial,sans-serif;color:var(--text);padding:20px}
+main{max-width:1000px;margin:auto}header{text-align:center;margin:8px 0 20px}h1{font-size:clamp(28px,5vw,44px);color:var(--gold);margin:0 0 7px}.sub{color:#b9c2e4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat,.panel{background:#1c2440eF;border:1px solid #ffffff1c;border-radius:17px;padding:14px;text-align:center}.stat small{display:block;color:#aeb9dd;margin-bottom:6px}.stat strong{font-size:clamp(18px,3vw,27px);color:var(--gold)}
+.worldbar{padding:15px;background:#1c2440;border:1px solid #ffffff1c;border-radius:16px;margin-bottom:14px}.worldtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.worldname{font-size:20px;font-weight:bold}.progress{height:12px;background:#0c1225;border-radius:20px;overflow:hidden;margin-top:10px}.fill{height:100%;width:0;background:linear-gradient(90deg,#54e0b5,#ffd45a);transition:width .25s}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.click-area{min-height:365px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}.score{font-size:24px;font-weight:bold;margin-bottom:18px}.coin{width:190px;height:190px;border-radius:50%;border:9px solid #ffec9b;background:radial-gradient(circle at 35% 28%,#fff3a8,#ffc83d 55%,#df8b16);box-shadow:0 11px 0 #a95d0b,0 20px 35px #0006,inset 0 0 0 7px #f5b52c;cursor:pointer;font-size:78px;transition:transform .08s;user-select:none}.coin:active{transform:scale(.93) translateY(7px);box-shadow:0 4px 0 #a95d0b}.hint{color:#aeb9dd;margin-top:22px}.shop h2,.worlds h2{color:var(--mint);margin:0 0 10px}.upgrade{display:flex;align-items:center;gap:9px;background:#111a31;border:1px solid #ffffff12;border-radius:13px;padding:10px;margin:9px 0;text-align:right}.icon{font-size:27px}.info{flex:1;min-width:0}.info b{display:block;margin-bottom:4px}.info small{color:#aeb9dd}.buy{border:0;border-radius:9px;padding:9px 10px;background:var(--mint);color:#10251f;font-weight:bold;cursor:pointer;min-width:88px}.buy:disabled{background:#48516b;color:#aeb5c9;cursor:not-allowed}
+.world-list{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.world-card{border:1px solid #ffffff22;background:#111a31;border-radius:13px;padding:11px;text-align:center}.world-card .emoji{font-size:29px}.world-card b{display:block;margin:4px 0}.world-card small{color:#aeb9dd}.world-card button{margin-top:8px;width:100%;border:0;border-radius:8px;padding:8px;background:#54e0b5;color:#10251f;font-weight:bold;cursor:pointer}.world-card button:disabled{background:#48516b;color:#aeb5c9;cursor:not-allowed}
+.reset{margin-top:12px;background:transparent;color:#aeb9dd;border:1px solid #ffffff2b;border-radius:10px;padding:9px 14px;cursor:pointer}.float{position:absolute;color:#fff;font-size:23px;font-weight:bold;pointer-events:none;animation:up .8s ease-out forwards;text-shadow:0 2px 8px #000}@keyframes up{to{transform:translateY(-95px);opacity:0}}
+
+.menu-screen{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(145deg,#101426f7,#26345df7)}.menu-box{width:min(520px,100%);padding:30px;background:#1c2440;border:1px solid #ffffff30;border-radius:24px;text-align:center;box-shadow:0 20px 70px #0009}.menu-box h2{color:var(--gold);font-size:34px;margin:0 0 8px}.menu-box p{color:#b9c2e4}.menu-actions{display:grid;gap:12px;margin-top:24px}.menu-btn{border:0;border-radius:13px;padding:15px;font-size:19px;font-weight:bold;background:var(--mint);color:#10251f;cursor:pointer}.menu-btn.secondary{background:#303d63;color:white;border:1px solid #ffffff25}.settings-panel{position:fixed;inset:0;z-index:18;display:none;align-items:center;justify-content:center;padding:18px;background:#090d1deF}.settings-box{width:min(440px,100%);background:#1c2440;border:1px solid #ffffff30;border-radius:22px;padding:24px;text-align:center}.settings-box h2{color:var(--gold)}.settings-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:#111a31;border-radius:12px;margin:10px 0}.nav-home{position:fixed;top:12px;left:12px;z-index:10;border:1px solid #ffffff35;background:#1c2440;color:white;border-radius:10px;padding:10px 13px;cursor:pointer;display:none}.note{color:#9eabd0;font-size:12px;text-align:center;margin-top:13px;line-height:1.7}
+#languageScreen{position:fixed;inset:0;background:linear-gradient(140deg,#101426f5,#25345bf5);z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}
+.language-box{width:min(520px,100%);background:#1c2440;border:1px solid #ffffff2b;border-radius:22px;padding:25px;text-align:center;box-shadow:0 20px 70px #0008}
+.language-box h2{color:var(--gold);font-size:28px;margin:0 0 8px}.language-box p{color:#b9c2e4}
+.language-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.lang-btn{padding:13px 8px;border:1px solid #ffffff26;border-radius:13px;background:#111a31;color:white;font-size:16px;cursor:pointer}
+.lang-btn:hover{border-color:var(--mint)}.lang-btn small{display:block;color:#aeb9dd;margin-top:4px}
+.coin{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;color:#70400b}
+.coin .flag{font-size:38px;line-height:1}.coin .symbol{font-size:43px;font-weight:900;line-height:1.1}
+
+@media(max-width:720px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.world-list{grid-template-columns:repeat(2,1fr)}.click-area{min-height:320px}.coin{width:170px;height:170px}}
+</style></head>
+<body>
+<div id="languageScreen"><div class="language-box"><h2>🌍 اختر لغتك</h2><p>اختر اللغة، وستتغير العملة إلى عملة الدولة المرتبطة بها.</p><div class="language-grid" id="languageChoices"></div></div></div>
+<div id="mainMenu" class="menu-screen" style="display:none"><div class="menu-box"><h2>👑 KING CLICKER</h2><p>WORLD JOURNEY · رحلة العوالم</p><div class="menu-actions"><button class="menu-btn" id="playBtn">▶️ Play / العب</button><button class="menu-btn secondary" id="settingsBtn">⚙️ Settings / الإعدادات</button></div></div></div>
+<div id="settingsPanel" class="settings-panel"><div class="settings-box"><h2>⚙️ Settings / الإعدادات</h2><div class="settings-row"><span>🔊 الأصوات / Sound</span><button class="menu-btn secondary" id="soundToggle">ON</button></div><button class="menu-btn secondary" id="changeLangBtn">🌐 تغيير اللغة / Change language</button><button class="menu-btn" id="closeSettings">رجوع / Back</button></div></div>
+<button class="nav-home" id="homeBtn">☰ القائمة</button>
+<main id="gameMain" style="display:none">
+<header><h1>👑 ملك الكليكر: رحلة العوالم</h1><div class="sub">اجمع الذهب، طوّر قوتك، وافتح العوالم الستة حتى تصل إلى عرش الملوك!</div></header>
+<section class="stats">
+<div class="stat"><small>💰 الذهب الحالي</small><strong id="coins">0</strong></div>
+<div class="stat"><small>👆 ذهب لكل ضغطة</small><strong id="power">1</strong></div>
+<div class="stat"><small>⚡ ذهب بالثانية</small><strong id="rate">0</strong></div>
+<div class="stat"><small>🏆 مجموع الذهب المكتسب</small><strong id="total">0</strong></div>
+</section>
+<section class="worldbar"><div class="worldtop"><div class="worldname" id="worldName">🌳 عالم الغابة</div><div id="goalText">هدف العالم التالي: 5,000 ذهب</div></div><div class="progress"><div class="fill" id="progress"></div></div></section>
+<div class="layout">
+<section class="panel click-area" id="clickArea"><div class="score"><span id="balanceLabel">رصيدك:</span> <span id="bigCoins">0</span> <span id="currencyShort">﷼</span></div><button class="coin" id="coin" aria-label="اضغط لجمع العملات"><span class="flag" id="coinFlag">🇸🇦</span><span class="symbol" id="coinSymbol">﷼</span></button><div class="hint">اضغط على العملة باستمرار لكسب الذهب!</div></section>
+<section class="panel shop"><h2>🛒 متجر التطويرات</h2><div id="upgrades"></div></section>
+</div>
+<section class="panel worlds" style="margin-top:14px"><h2>🌍 خريطة العوالم</h2><div class="world-list" id="worldList"></div><button class="reset" id="reset">إعادة اللعبة من البداية</button></section>
+<div class="note">اللعبة مصممة كتحدّي طويل يقارب ساعة ونصف للوصول إلى النهاية، وقد تختلف المدة حسب سرعة الضغط والتطويرات. تقدمك يُحفظ تلقائياً على هذا الجهاز.</div>
+</main>
+<script>
+const worlds=[
+{name:'عالم الغابة',emoji:'🌳',need:0,goal:5000,theme:'🌿'},
+{name:'عالم البركان',emoji:'🌋',need:5000,goal:50000,theme:'🔥'},
+{name:'عالم الجليد',emoji:'❄️',need:50000,goal:500000,theme:'💎'},
+{name:'عالم الصحراء',emoji:'🏜️',need:500000,goal:5000000,theme:'☀️'},
+{name:'عالم الفضاء',emoji:'🚀',need:5000000,goal:50000000,theme:'🌌'},
+{name:'مملكة الملوك',emoji:'👑',need:50000000,goal:Infinity,theme:'🏰'}
+];
+const worldUpgrades=[
+[
+{id:'tap1',name:'تدريب الإصبع',desc:'+1 ذهب لكل ضغطة',icon:'👆',base:15,growth:1.42,type:'power',amount:1},
+{id:'auto1',name:'مساعد صغير',desc:'+2 ذهب كل ثانية',icon:'🤖',base:65,growth:1.43,type:'auto',amount:2},
+{id:'tap2',name:'قفاز المحارب',desc:'+8 ذهب لكل ضغطة',icon:'🧤',base:180,growth:1.48,type:'power',amount:8},
+{id:'auto2',name:'منجم الذهب',desc:'+15 ذهب كل ثانية',icon:'⛏️',base:500,growth:1.48,type:'auto',amount:15},
+{id:'home',name:'بيت خشبي صغير',desc:'+25 ذهب لكل ضغطة',icon:'🏡',base:1800,growth:1.55,type:'power',amount:25}
+],
+[
+{id:'tap1',name:'حذاء الحمم',desc:'+60 ذهب لكل ضغطة',icon:'🥾',base:5000,growth:1.48,type:'power',amount:60},
+{id:'auto1',name:'عامل البركان',desc:'+180 ذهب كل ثانية',icon:'🧑‍🏭',base:9000,growth:1.5,type:'auto',amount:180},
+{id:'tap2',name:'سيف اللهب',desc:'+350 ذهب لكل ضغطة',icon:'🔥',base:18000,growth:1.52,type:'power',amount:350},
+{id:'auto2',name:'مصنع الحمم',desc:'+900 ذهب كل ثانية',icon:'🏭',base:35000,growth:1.54,type:'auto',amount:900},
+{id:'home',name:'شقة فخمة',desc:'+1,500 ذهب لكل ضغطة',icon:'🏙️',base:80000,growth:1.58,type:'power',amount:1500}
+],
+[
+{id:'tap1',name:'قفازات الجليد',desc:'+3,000 لكل ضغطة',icon:'🧤',base:180000,growth:1.5,type:'power',amount:3000},
+{id:'auto1',name:'روبوت الثلج',desc:'+8,000 كل ثانية',icon:'🤖',base:350000,growth:1.52,type:'auto',amount:8000},
+{id:'tap2',name:'قلعة الكريستال',desc:'+15,000 لكل ضغطة',icon:'💎',base:700000,growth:1.54,type:'power',amount:15000},
+{id:'auto2',name:'منجم الألماس',desc:'+40,000 كل ثانية',icon:'⛏️',base:1400000,growth:1.56,type:'auto',amount:40000},
+{id:'home',name:'قصر جليدي',desc:'+80,000 لكل ضغطة',icon:'🏰',base:3000000,growth:1.58,type:'power',amount:80000}
+],
+[
+{id:'tap1',name:'صقر الصحراء',desc:'+150,000 لكل ضغطة',icon:'🦅',base:6000000,growth:1.5,type:'power',amount:150000},
+{id:'auto1',name:'مزرعة الطاقة الشمسية',desc:'+400,000 كل ثانية',icon:'☀️',base:12000000,growth:1.52,type:'auto',amount:400000},
+{id:'tap2',name:'عربة الذهب',desc:'+800,000 لكل ضغطة',icon:'🐪',base:25000000,growth:1.54,type:'power',amount:800000},
+{id:'auto2',name:'منجم الصحراء',desc:'+2 مليون كل ثانية',icon:'⛏️',base:50000000,growth:1.56,type:'auto',amount:2000000},
+{id:'home',name:'فيلا صحراوية',desc:'+4 ملايين لكل ضغطة',icon:'🏡',base:100000000,growth:1.58,type:'power',amount:4000000}
+],
+[
+{id:'tap1',name:'بدلة رائد الفضاء',desc:'+8 ملايين لكل ضغطة',icon:'🧑‍🚀',base:200000000,growth:1.5,type:'power',amount:8000000},
+{id:'auto1',name:'قمر صناعي',desc:'+20 مليون كل ثانية',icon:'🛰️',base:400000000,growth:1.52,type:'auto',amount:20000000},
+{id:'tap2',name:'ليزر كوني',desc:'+40 مليون لكل ضغطة',icon:'🔫',base:800000000,growth:1.54,type:'power',amount:40000000},
+{id:'auto2',name:'محطة فضائية',desc:'+100 مليون كل ثانية',icon:'🚀',base:1600000000,growth:1.56,type:'auto',amount:100000000},
+{id:'home',name:'مدينة على المريخ',desc:'+200 مليون لكل ضغطة',icon:'🪐',base:3500000000,growth:1.58,type:'power',amount:200000000}
+],
+[
+{id:'tap1',name:'تاج الملوك',desc:'+500 مليون لكل ضغطة',icon:'👑',base:7000000000,growth:1.5,type:'power',amount:500000000},
+{id:'auto1',name:'حراس المملكة',desc:'+1.2 مليار كل ثانية',icon:'🛡️',base:14000000000,growth:1.52,type:'auto',amount:1200000000},
+{id:'tap2',name:'صولجان أسطوري',desc:'+2 مليار لكل ضغطة',icon:'🪄',base:28000000000,growth:1.54,type:'power',amount:2000000000},
+{id:'auto2',name:'خزنة المملكة',desc:'+5 مليارات كل ثانية',icon:'💰',base:56000000000,growth:1.56,type:'auto',amount:5000000000},
+{id:'home',name:'قصر ملك الملوك',desc:'+10 مليارات لكل ضغطة',icon:'🏯',base:120000000000,growth:1.58,type:'power',amount:10000000000}
+]
+];
+const allUpgrades=worldUpgrades.flat();
+const languageOptions=[
+{code:'ar',name:'العربية',country:'السعودية',flag:'🇸🇦',symbol:'﷼',unit:'ريال',dir:'rtl'},
+{code:'en',name:'English',country:'United States',flag:'🇺🇸',symbol:'$',unit:'USD',dir:'ltr'},
+{code:'fr',name:'Français',country:'France',flag:'🇫🇷',symbol:'€',unit:'EUR',dir:'ltr'},
+{code:'es',name:'Español',country:'España',flag:'🇪🇸',symbol:'€',unit:'EUR',dir:'ltr'},
+{code:'tr',name:'Türkçe',country:'Türkiye',flag:'🇹🇷',symbol:'₺',unit:'TRY',dir:'ltr'},
+{code:'ja',name:'日本語',country:'日本',flag:'🇯🇵',symbol:'¥',unit:'JPY',dir:'ltr'},
+{code:'zh',name:'中文',country:'中国',flag:'🇨🇳',symbol:'¥',unit:'CNY',dir:'ltr'}
+];
+const translations={
+ar:{title:'👑 ملك الكليكر: رحلة العوالم',sub:'اجمع العملات، طوّر قوتك، وافتح العوالم الستة حتى تصل إلى عرش الملوك!',coins:'💰 رصيد العملة',power:'👆 لكل ضغطة',rate:'⚡ عملة / ثانية',total:'🏆 مجموع المكتسب',balance:'رصيدك:',hint:'اضغط على العملة باستمرار لكسب المزيد!',shop:'🛒 متجر التطويرات',map:'🌍 خريطة العوالم',reset:'إعادة اللعبة من البداية',next:'هدف العالم التالي:',now:'العالم الحالي',open:'انتقل للعالم',locked:'مغلق 🔒',unlocked:'تم الفتح',final:'🏆 وصلت إلى المملكة الأخيرة!',confirm:'متأكد تبي تمسح كل تقدمك وتبدأ من جديد؟',note:'اللعبة تحدٍّ طويل يقارب ساعة ونصف حسب سرعة الضغط والتطويرات. تقدمك يُحفظ تلقائياً على هذا الجهاز.'},
+en:{title:'👑 Clicker King: World Journey',sub:'Collect coins, upgrade your power, and unlock all six worlds!',coins:'💰 Currency',power:'👆 Per click',rate:'⚡ Coins / sec',total:'🏆 Total earned',balance:'Balance:',hint:'Keep clicking the coin to earn more!',shop:'🛒 Upgrade Shop',map:'🌍 World Map',reset:'Reset game',next:'Next world goal:',now:'Current world',open:'Enter world',locked:'Locked 🔒',unlocked:'Unlocked',final:'🏆 You reached the final kingdom!',confirm:'Reset all your progress?',note:'A long challenge designed to take around 90 minutes depending on your clicking and upgrades. Progress saves automatically.'},
+fr:{title:'👑 Roi du Clicker : Voyage',sub:'Collectez des pièces et débloquez les six mondes !',coins:'💰 Monnaie',power:'👆 Par clic',rate:'⚡ Pièces / sec',total:'🏆 Total gagné',balance:'Solde :',hint:'Cliquez sur la pièce pour gagner !',shop:'🛒 Boutique',map:'🌍 Carte des mondes',reset:'Réinitialiser',next:'Objectif suivant :',now:'Monde actuel',open:'Entrer',locked:'Verrouillé 🔒',unlocked:'Débloqué',final:'🏆 Royaume final atteint !',confirm:'Effacer toute la progression ?',note:'Défi d’environ 90 minutes selon votre rythme. Progression sauvegardée automatiquement.'},
+es:{title:'👑 Rey del Clicker: Viaje',sub:'¡Consigue monedas y desbloquea los seis mundos!',coins:'💰 Moneda',power:'👆 Por clic',rate:'⚡ Monedas / seg',total:'🏆 Total ganado',balance:'Saldo:',hint:'¡Pulsa la moneda para ganar!',shop:'🛒 Tienda',map:'🌍 Mapa de mundos',reset:'Reiniciar juego',next:'Objetivo siguiente:',now:'Mundo actual',open:'Entrar',locked:'Bloqueado 🔒',unlocked:'Desbloqueado',final:'🏆 ¡Llegaste al reino final!',confirm:'¿Borrar todo el progreso?',note:'Desafío de unos 90 minutos según tu ritmo. El progreso se guarda automáticamente.'},
+tr:{title:'👑 Tıklama Kralı: Dünya Yolculuğu',sub:'Para topla ve altı dünyayı aç!',coins:'💰 Para',power:'👆 Tıklama başına',rate:'⚡ Para / sn',total:'🏆 Toplam kazanılan',balance:'Bakiye:',hint:'Para kazanmak için paraya tıkla!',shop:'🛒 Geliştirme Mağazası',map:'🌍 Dünya Haritası',reset:'Oyunu sıfırla',next:'Sonraki dünya hedefi:',now:'Şu anki dünya',open:'Dünyaya gir',locked:'Kilitli 🔒',unlocked:'Açıldı',final:'🏆 Son krallığa ulaştın!',confirm:'Tüm ilerleme silinsin mi?',note:'Yaklaşık 90 dakikalık uzun bir mücadele. İlerlemen otomatik kaydedilir.'},
+ja:{title:'👑 クリックキング：世界の旅',sub:'コインを集めて6つの世界を解放しよう！',coins:'💰 通貨',power:'👆 クリックごと',rate:'⚡ コイン / 秒',total:'🏆 累計獲得',balance:'残高：',hint:'コインをクリックして集めよう！',shop:'🛒 強化ショップ',map:'🌍 ワールドマップ',reset:'ゲームをリセット',next:'次の世界の目標：',now:'現在の世界',open:'入る',locked:'ロック中 🔒',unlocked:'解放済み',final:'🏆 最後の王国に到達！',confirm:'進行状況をリセットしますか？',note:'約90分の長いチャレンジです。進行状況は自動保存されます。'},
+zh:{title:'👑 点击之王：世界之旅',sub:'收集金币，升级力量，解锁六个世界！',coins:'💰 货币',power:'👆 每次点击',rate:'⚡ 金币 / 秒',total:'🏆 累计获得',balance:'余额：',hint:'点击硬币来赚取金币！',shop:'🛒 升级商店',map:'🌍 世界地图',reset:'重置游戏',next:'下一个世界目标：',now:'当前世界',open:'进入世界',locked:'未解锁 🔒',unlocked:'已解锁',final:'🏆 到达最终王国！',confirm:'确定清除所有进度吗？',note:'根据点击速度，挑战约需90分钟。进度会自动保存。'}
+};
+let s={coins:0,total:0,levels:{},world:0,unlockedWorld:0,lang:null,sound:true};
+try{let old=JSON.parse(localStorage.getItem('kingClickerLongSave'));if(old)s={...s,...old}}catch(e){}
+
+let audioCtx=null;
+function playSound(kind){
+  if(s.sound===false)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    audioCtx=audioCtx||new AC();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    const now=audioCtx.currentTime;
+    const notes=kind==='coin'?[880,1175]:kind==='buy'?[520,780,1040]:[392,587,784,1175];
+    notes.forEach((freq,i)=>{
+      const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+      osc.type=kind==='coin'?'sine':'triangle';
+      osc.frequency.setValueAtTime(freq,now+i*0.065);
+      gain.gain.setValueAtTime(0.0001,now+i*0.065);
+      gain.gain.exponentialRampToValueAtTime(kind==='coin'?0.075:0.06,now+i*0.065+0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+i*0.065+0.12);
+      osc.connect(gain);gain.connect(audioCtx.destination);
+      osc.start(now+i*0.065);osc.stop(now+i*0.065+0.13);
+    });
+  }catch(e){}
+}
+
+const $=id=>document.getElementById(id);
+const lang=()=>languageOptions.find(x=>x.code===s.lang)||languageOptions[0];
+const t=k=>(translations[s.lang]||translations.ar)[k];
+languageOptions.forEach(l=>{const b=document.createElement('button');b.className='lang-btn';b.innerHTML=`${l.flag} ${l.name}<small>${l.country} · ${l.unit}</small>`;b.addEventListener('click',()=>chooseLanguage(l.code));$('languageChoices').appendChild(b)});
+function chooseLanguage(code){playSound('buy');s.lang=code;document.documentElement.lang=code;document.documentElement.dir=lang().dir;save();$('languageScreen').style.display='none';$('mainMenu').style.display='flex';render()}
+if(s.lang){document.documentElement.lang=s.lang;document.documentElement.dir=lang().dir;$('languageScreen').style.display='none';$('mainMenu').style.display='flex'}
+const fmt=n=>Math.floor(n).toLocaleString('en-US');
+function key(i,wi=s.world){return 'w'+wi+'_'+i.id}
+function lv(i,wi=s.world){return s.levels[key(i,wi)]||0}
+function cost(i,wi=s.world){return Math.floor(i.base*Math.pow(i.growth,lv(i,wi)))}
+function power(){return 1+worldUpgrades.flatMap((list,wi)=>list.filter(i=>i.type==='power').map(i=>lv(i,wi)*i.amount)).reduce((a,v)=>a+v,0)}
+function rate(){return worldUpgrades.flatMap((list,wi)=>list.filter(i=>i.type==='auto').map(i=>lv(i,wi)*i.amount)).reduce((a,v)=>a+v,0)}
+function save(){localStorage.setItem('kingClickerLongSave',JSON.stringify(s))}
+function currentWorld(){let n=0;worlds.forEach((w,i)=>{if(s.total>=w.need)n=i});return Math.min(n,worlds.length-1)}
+function refreshUnlocked(){s.unlockedWorld=Math.max(Number(s.unlockedWorld)||0,currentWorld());s.unlockedWorld=Math.min(s.unlockedWorld,worlds.length-1)}
+function render(){
+if(!s.lang)return;
+refreshUnlocked();
+const labels=translations[s.lang]||translations.ar;
+document.querySelector('header h1').textContent=labels.title;document.querySelector('header .sub').textContent=labels.sub;
+const statLabels=document.querySelectorAll('.stats .stat small');[labels.coins,labels.power,labels.rate,labels.total].forEach((v,i)=>statLabels[i].textContent=v);
+$('balanceLabel').textContent=labels.balance;document.querySelector('.hint').textContent=labels.hint;document.querySelector('.shop h2').textContent=labels.shop;document.querySelector('.worlds h2').textContent=labels.map;$('reset').textContent=labels.reset;document.querySelector('.note').textContent=labels.note;
+$('coinFlag').textContent=lang().flag;$('coinSymbol').textContent=lang().symbol;$('currencyShort').textContent=lang().symbol;
+$('coins').textContent=fmt(s.coins);$('bigCoins').textContent=fmt(s.coins);$('total').textContent=fmt(s.total);$('power').textContent=fmt(power());$('rate').textContent=fmt(rate());
+let wi=currentWorld();let w=worlds[s.world],next=worlds[s.world+1];
+$('worldName').textContent=w.emoji+' '+(s.lang==='en'?['Forest World','Volcano World','Ice World','Desert World','Space World','Kingdom of Kings'][s.world]:w.name);
+$('goalText').textContent=next?t('next')+' '+fmt(Math.max(0,next.need-s.coins))+' '+lang().symbol+' · '+fmt(s.coins)+' / '+fmt(next.need):t('final');
+$('progress').style.width=next?Math.min(100,Math.max(0,s.coins/next.need*100))+'%':'100%';
+$('upgrades').innerHTML='';const shopItems=worldUpgrades[s.world];const shopTitle=document.createElement('div');shopTitle.style.cssText='color:#ffd45a;font-weight:bold;text-align:center;margin:0 0 10px';shopTitle.textContent='متجر '+w.name+' · تطويرات خاصة بهذا العالم';$('upgrades').appendChild(shopTitle);shopItems.forEach(i=>{let c=cost(i),level=lv(i),el=document.createElement('div');el.className='upgrade';el.innerHTML=`<div class="icon">${i.icon}</div><div class="info"><b>${i.name} <span style="color:#54e0b5">Lv.${level}</span></b><small>${i.desc}</small></div><button class="buy" ${s.coins<c?'disabled':''}>${fmt(c)} ${lang().symbol}</button>`;el.querySelector('button').addEventListener('click',()=>{if(s.coins>=c){playSound('buy');s.coins-=c;s.levels[key(i)]=level+1;save();render()}});$('upgrades').appendChild(el)});
+$('worldList').innerHTML='';worlds.forEach((v,i)=>{let unlocked=i<=s.unlockedWorld,active=i===s.world,card=document.createElement('div');card.className='world-card';card.innerHTML=`<div class="emoji">${v.emoji}</div><b>${(s.lang==='en'?['Forest World','Volcano World','Ice World','Desert World','Space World','Kingdom of Kings'][i]:v.name)}</b><small>${active?t('now'):unlocked?t('unlocked'):t('locked')}</small><button ${!unlocked||active?'disabled':''}>${active?t('now'):unlocked?t('open'):t('locked')}</button>`;card.querySelector('button').addEventListener('click',()=>{if(unlocked){if(i!==s.world)playSound('world');s.world=i;save();render()}});$('worldList').appendChild(card)});
+}
+function pop(x,y,a){let e=document.createElement('div');e.className='float';e.textContent='+'+fmt(a);e.style.left=x+'px';e.style.top=y+'px';$('clickArea').appendChild(e);setTimeout(()=>e.remove(),850)}
+$('coin').addEventListener('click',e=>{if(!s.lang)return;playSound('coin');let before=currentWorld();let a=power();s.coins+=a;s.total+=a;refreshUnlocked();let r=$('clickArea').getBoundingClientRect();pop(e.clientX-r.left,e.clientY-r.top,a);if(currentWorld()>before)playSound('world');if(currentWorld()>s.world)s.world=currentWorld();render();save()});
+setInterval(()=>{let a=rate();if(a){s.coins+=a;s.total+=a;refreshUnlocked();if(currentWorld()>s.world)s.world=currentWorld();render();save()}},1000);
+$('reset').addEventListener('click',()=>{if(confirm(t('confirm'))){s={coins:0,total:0,levels:{},world:0,unlockedWorld:0,lang:s.lang,sound:s.sound};save();render()}});
+render();
+$('playBtn').addEventListener('click',()=>{playSound('buy');$('mainMenu').style.display='none';$('gameMain').style.display='block';$('homeBtn').style.display='block';render()});
+$('settingsBtn').addEventListener('click',()=>{$('settingsPanel').style.display='flex';$('soundToggle').textContent=s.sound===false?'OFF':'ON'});
+$('closeSettings').addEventListener('click',()=>{$('settingsPanel').style.display='none'});
+$('soundToggle').addEventListener('click',()=>{s.sound=s.sound===false;save();$('soundToggle').textContent=s.sound?'ON':'OFF';if(s.sound)playSound('buy')});
+$('changeLangBtn').addEventListener('click',()=>{$('settingsPanel').style.display='none';$('languageScreen').style.display='flex'});
+$('homeBtn').addEventListener('click',()=>{$('gameMain').style.display='none';$('homeBtn').style.display='none';$('mainMenu').style.display='flex'});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+</script></body></html>
